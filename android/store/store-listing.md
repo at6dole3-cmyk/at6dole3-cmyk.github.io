@@ -49,7 +49,7 @@
 ## 등록 이미지
 - 앱 아이콘 512×512: store/store-icon-512.png
 - 그래픽 이미지 1024×500: store/store-feature-1024x500.png
-- 휴대전화 스크린샷: store/screenshots/ (최소 2장, 1080×1920 권장)
+- 휴대전화 스크린샷 3장(1080×1920): store/screenshots/01-welcome.png · 02-map-list.png · 03-detail.png
 
 ## 데이터 보안 신고 요약
 - 수집하는 데이터: 없음
