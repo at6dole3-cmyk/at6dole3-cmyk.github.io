@@ -1,0 +1,89 @@
+name: Android Build (TWA · APK/AAB)
+
+# 이 파일을 쓰려면 저장소의 `.github/workflows/android-build.yml` 로 옮겨 주세요.
+# (Pickle의 GitHub 연결 권한에 workflow 쓰기 권한이 없어 대신 옮겨 둘 수 없습니다.)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/android-build.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build APK · AAB
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Ensure Android SDK components
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME}}"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" >/dev/null || true
+
+      - name: Prepare keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          KS="$RUNNER_TEMP/upload.p12"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KS"
+            {
+              echo "KEYSTORE_PATH=$KS"
+              echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "KEY_ALIAS=${KEY_ALIAS:-upload}"
+              echo "KEY_PASSWORD=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+            } >> "$GITHUB_ENV"
+            echo "업로드 키로 서명합니다."
+          else
+            echo "⚠️ KEYSTORE_BASE64 시크릿이 없어 debug 키로 서명합니다. Play 업로드 전 업로드 키를 등록하세요."
+          fi
+
+      - name: Build APK · AAB
+        run: |
+          gradle --no-daemon :app:assembleDebug
+          gradle --no-daemon :app:assembleRelease
+          gradle --no-daemon :app:bundleRelease
+
+      - name: Print signing certificate SHA-256
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME}}"
+          BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk | tee /tmp/certs.txt || true
+          { echo "### 서명 인증서 SHA-256"; grep -i "SHA-256" /tmp/certs.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+          echo "이 지문을 /.well-known/assetlinks.json 과 app/src/main/res/values/strings.xml 에 함께 넣어야 전체화면 TWA로 동작합니다."
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: baekban-builds
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error

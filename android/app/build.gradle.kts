@@ -8,12 +8,12 @@ val ksPass: String? = System.getenv("KEYSTORE_PASSWORD")
 
 android {
     namespace = "kr.maxdrive.baekban"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "kr.maxdrive.baekban"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
         versionName = System.getenv("VERSION_NAME") ?: "1.0.0"
         resValue("string", "app_name", "한끼백반")

@@ -31,7 +31,7 @@ window.BAEKBAN = {
       note: 'AK플라자 분당 1층 Gate 1로 나와 횡단보도 건너 첫 건물. 백화점과 건물이 달라 헷갈리니 지하 1층 별도 출입문을 찾으세요. 고메드갤러리아 앱에서 오늘 메뉴를 미리 볼 수 있습니다.'
     },
     {
-      id: 'seohyeon-lib', name: '서현도서관 구내식당', region: 'bundang', sub: '중앙공원 옆 · 서현역 8분',
+      id: 'seohyeon-lib', name: '서현도서관 구내식당', region: 'bundang', sub: '중앙공원 옆 · 서현역 10분',
       cat: '도서관', price: 6000,
       menus: [{ n: '백반', p: 6000 }, { n: '특식·돈까스', p: 7000 }],
       banchan: '1식 4찬 + 국, 매일 바뀌는 한식', rice: '쌀밥(잡곡 섞인 날 있음)',
@@ -41,7 +41,7 @@ window.BAEKBAN = {
       external: '도서관을 쓰지 않아도 식당만 이용 가능 (외부인 환영)',
       closed: '매월 첫째·셋째 금요일(전체휴관) · 신정·설·추석 연휴', pay: '키오스크(카드)', parking: '도서관 주차장',
       addr: '경기 성남시 분당구 중앙공원로 77 서현도서관 지하 1층',
-      lat: 37.3861345, lng: 127.1249586, confirmed: true,
+      lat: 37.3835533, lng: 127.1324319, confirmed: true,
       site: 'https://www.snlib.go.kr/sh/menu/12185/bbs/21101/bbsPostList.do',
       note: '주간 식단표가 매주 도서관 홈페이지(편의시설 > 구내식당 > 주간메뉴)에 올라옵니다. 매점에서 컵밥·라면도 팝니다.'
     },
@@ -111,7 +111,7 @@ window.BAEKBAN = {
       lunch: [690, 840], days: [1, 2, 3, 4, 5, 6],
       external: '누구나 이용 가능',
       closed: '일요일·도서관 휴관일', pay: '카드·현금', parking: '도서관 주차장(유료)',
-      addr: '서울 용산구 소파로 109 남산도서관',
+      addr: '서울 용산구 소월로 109 남산도서관',
       lat: 37.5530394, lng: 126.9814272, confirmed: false,
       note: '남산 중턱이라 대중교통보다 버스·도보 이용이 편합니다.'
     },
@@ -349,8 +349,8 @@ window.BAEKBAN = {
       lunch: [690, 810], days: [1, 2, 3, 4, 5],
       external: '지역 주민에게 개방 (신분 확인 가능)',
       closed: '주말·공휴일', pay: '카드·현금', parking: '기관 주차장',
-      addr: '인천광역시 서구 환경로 42 한국환경산업기술원',
-      lat: 37.5527477, lng: 126.6502394, confirmed: false,
+      addr: '인천광역시 서구 환경로 42 환경연구단지 한국환경산업기술원',
+      lat: 37.5683, lng: 126.6425, confirmed: false,
       note: '청라국제도시 안에 있어 주차가 편합니다. 운영시간은 기관 사정으로 바뀔 수 있습니다.'
     },
     {

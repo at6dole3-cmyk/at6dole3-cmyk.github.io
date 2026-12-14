@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "kr.maxdrive.baekban",
+    "sha256_cert_fingerprints": [
+      "3D:7A:E5:6A:AE:13:14:73:6E:24:EA:72:1D:6C:8B:ED:E6:DF:E7:8C:E1:0D:01:7C:13:1A:BC:E0:C7:2A:09:2F"
+    ]
+  }
+}]
