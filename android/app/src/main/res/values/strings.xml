@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">한끼백반</string>
+
+    <!-- Digital Asset Links: 이 패키지가 at6dole3-cmyk.github.io/baekban 을 열 수 있음을 증명한다.
+         서명 키를 바꾸면 이 지문을 반드시 함께 바꾼다. -->
+    <string name="asset_statements" translatable="false">
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "kr.maxdrive.baekban",
+    "sha256_cert_fingerprints": ["3D:7A:E5:6A:AE:13:14:73:6E:24:EA:72:1D:6C:8B:ED:E6:DF:E7:8C:E1:0D:01:7C:13:1A:BC:E0:C7:2A:09:2F"]
+  }
+}]
+    </string>
+</resources>
