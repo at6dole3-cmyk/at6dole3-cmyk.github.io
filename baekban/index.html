@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한끼백반 — 전국 6,000~8,000원 1식 4찬+국 건강 백반 지도</title>
+<meta name="description" content="6,000~8,000원에 1식 4찬+국을 내는 전국 39곳을 지도에서 찾아보세요. 도서관·구청·우체국·역·병원 구내식당과 직원식당, 동네 착한가격 백반집의 가격·반찬·외부인 입장시간·휴무일·길찾기를 한 화면에 모았습니다.">
+<meta name="keywords" content="백반,6000원 백반,7000원 백반,구내식당,외부인 개방 구내식당,착한가격업소,도서관 구내식당,건강 백반,중년 식사">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://at6dole3-cmyk.github.io/baekban/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한끼백반">
+<meta property="og:title" content="한끼백반 — 전국 6,000~8,000원 1식 4찬+국 건강 백반 지도">
+<meta property="og:description" content="도서관·구청·역·병원 구내식당부터 동네 착한가격 백반집까지. 가격·반찬·외부인 입장시간·길찾기를 지도 한 장에.">
+<meta property="og:url" content="https://at6dole3-cmyk.github.io/baekban/">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#2F6B4F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한끼백반">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+<!-- Google tag (gtag.js) — GA4 방문자 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SS4XHXTT4M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SS4XHXTT4M');
+</script>
+</head>
+<body>
+
+<!-- ============ 대문 ============ -->
+<main id="welcome" class="welcome">
+  <div class="w-top">
+    <span class="w-brand"><span class="dot"></span>한끼백반</span>
+    <span class="w-date" id="wUpdated">2026.12 기준</span>
+  </div>
+
+  <div class="w-hero">
+    <div class="bowl" aria-hidden="true">
+      <svg viewBox="0 0 120 96" width="112" height="90">
+        <ellipse cx="60" cy="86" rx="44" ry="6" fill="rgba(38,32,26,.08)"/>
+        <path d="M18 44h84c0 26-19 40-42 40S18 70 18 44z" fill="#FFFFFF" stroke="#2F6B4F" stroke-width="3"/>
+        <path d="M30 44h60c0 8-13 12-30 12S30 52 30 44z" fill="#F4E9D3"/>
+        <ellipse cx="44" cy="38" rx="10" ry="7" fill="#FFFDF7" stroke="#C8B997" stroke-width="1.6"/>
+        <ellipse cx="60" cy="34" rx="10" ry="7" fill="#FFFDF7" stroke="#C8B997" stroke-width="1.6"/>
+        <ellipse cx="76" cy="38" rx="10" ry="7" fill="#FFFDF7" stroke="#C8B997" stroke-width="1.6"/>
+        <path d="M40 26c4-6 2-10 0-13M60 22c4-6 2-10 0-13M80 26c4-6 2-10 0-13" stroke="#B4552D" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>
+        <path d="M26 46h68" stroke="#2F6B4F" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+    <h1>오늘 한 끼,<br><em>6,000~8,000원</em>에 든든하게</h1>
+    <p class="w-lead">1식 <b>4찬 + 국</b>을 내는 전국 <b>39곳</b>을 모았습니다.<br>도서관·구청·역·병원 구내식당부터 동네 착한가격 백반집까지,<br>외부인도 들어갈 수 있는 곳만 골랐어요.</p>
+  </div>
+
+  <div class="w-stats">
+    <div class="st"><b id="stPlaces">39</b><span>등록 식당</span></div>
+    <div class="st"><b>6,000<span class="unit">~</span>8,000</b><span>1식 가격(원)</span></div>
+    <div class="st"><b>4찬+국</b><span>기본 구성</span></div>
+  </div>
+
+  <button id="ctaStart" class="cta">
+    내 주변 백반 맛집 보기
+    <span class="cta-sub">서현역 기준으로 가까운 순</span>
+  </button>
+
+  <p class="w-pick">지역부터 고를까요?</p>
+  <div class="w-regions" id="wRegions"></div>
+
+  <div class="w-note">
+    <b>이런 분께 맞아요</b>
+    <ul>
+      <li>점심값 1만 원이 부담스러운 직장인·자영업자</li>
+      <li>도서관·관공서 볼일 뒤 든든하게 먹고 싶은 중년</li>
+      <li>혼자 가도 눈치 없고, 국과 반찬이 제대로 나오는 집</li>
+    </ul>
+    <p class="tiny">가격·운영시간은 2026년 12월 공개 정보 기준입니다. 기관 사정으로 바뀔 수 있어 방문 전 확인을 권합니다.<br><a href="privacy.html">개인정보처리방침</a></p>
+  </div>
+</main>
+
+<!-- ============ 지도 + 목록 ============ -->
+<div id="app" class="app" hidden>
+  <header class="app-head">
+    <button id="backHome" class="back" aria-label="대문으로">←</button>
+    <div class="app-title">
+      <b>한끼백반</b>
+      <span id="headSub">서현역 기준</span>
+    </div>
+    <span class="head-badge" id="headCount">39곳</span>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="지역 선택"></nav>
+
+  <div class="map-wrap">
+    <div id="map" aria-label="백반집 지도"></div>
+    <button id="locBtn" class="loc-btn">📍 내 위치로</button>
+    <div class="map-hint" id="mapHint">핀을 누르면 상세 정보가 열립니다</div>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="chip" data-f="price" data-v="6000">6,000원 이하</button>
+    <button class="chip" data-f="price" data-v="7000">7,000원 이하</button>
+    <button class="chip" data-f="cat" data-v="public">도서관·공공</button>
+    <button class="chip" data-f="cat" data-v="staff">직원식당</button>
+    <button class="chip" data-f="cat" data-v="local">동네백반</button>
+    <button class="chip" data-f="open" data-v="1">🟢 지금 식사가능</button>
+  </div>
+
+  <div class="list-head">
+    <span id="listCount">39곳</span>
+    <span class="list-sort" id="sortNote">가까운 순</span>
+  </div>
+
+  <ul class="list" id="list"></ul>
+
+  <footer class="app-foot">
+    <p>가격·운영시간은 2026년 12월 기준 공개 정보입니다. 기관 사정으로 바뀔 수 있습니다.</p>
+    <p><a href="privacy.html">개인정보처리방침</a></p>
+    <p class="tiny">지도 © OpenStreetMap contributors · 한끼백반</p>
+  </footer>
+</div>
+
+<!-- ============ 상세 바텀시트 ============ -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" hidden aria-modal="true" role="dialog" aria-label="식당 상세">
+  <div class="sheet-grab" id="sheetGrab"></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<script src="vendor/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
