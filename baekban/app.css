@@ -13,7 +13,7 @@ html,body{margin:0;padding:0}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.62;
-  -webkit-text-size-adjust:100%; font-size:17px;
+  -webkit-text-size-adjust:100%; font-size:17px; word-break:keep-all; overflow-wrap:break-word;
   padding-bottom:env(safe-area-inset-bottom);
 }
 button{font-family:inherit; cursor:pointer; border:0; background:none; color:inherit}

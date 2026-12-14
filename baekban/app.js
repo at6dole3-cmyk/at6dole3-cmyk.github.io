@@ -129,6 +129,7 @@
   function ensureMap() {
     if (map) return;
     map = L.map('map', { zoomControl: false, attributionControl: true, scrollWheelZoom: true })
+      .attributionControl?.setPosition?.('bottomleft');
       .setView([D.base.lat, D.base.lng], 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,

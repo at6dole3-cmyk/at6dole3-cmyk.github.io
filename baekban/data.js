@@ -102,7 +102,7 @@ window.BAEKBAN = {
       note: '가격·운영시간은 도서관 사정으로 바뀔 수 있어 방문 전 전화 확인을 권합니다.'
     },
     {
-      id: 'namsan-lib', name: '남산도서관 구내식당', region: 'seoul', sub: '용산 · 소파로',
+      id: 'namsan-lib', name: '남산도서관 구내식당', region: 'seoul', sub: '용산 · 소월로',
       cat: '도서관', price: 6000,
       menus: [{ n: '백반', p: 6000 }],
       banchan: '1식 4찬 + 국', rice: '쌀밥',
@@ -340,7 +340,7 @@ window.BAEKBAN = {
       note: '청량리역 구내식당과 가까워 비교해서 고르기 좋습니다.'
     },
     {
-      id: 'keiti', name: '한국환경산업기술원 구내식당', region: 'incheon', sub: '인천 청라 · 환경로',
+      id: 'keiti', name: '한국환경산업기술원 구내식당', region: 'incheon', sub: '인천 서구 · 환경로',
       cat: '공공기관', price: 6000,
       menus: [{ n: '중식·석식', p: 6000 }, { n: '조식', p: 4300 }],
       banchan: '1식 4찬 + 국', rice: '쌀밥·잡곡밥',
