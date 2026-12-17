@@ -36,11 +36,12 @@
   }
   function catKey(p) {
     if (p.cat === '직원식당') return 'staff';
-    if (p.cat === '동네백반') return 'local';
+    if (p.cat.indexOf('동네') === 0) return 'local';
     return 'public';
   }
   function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   function isOpenNow(p) {
+    if (p.hoursUnknown || !p.lunch || !p.days || !p.days.length) return null;
     var d = new Date();
     if (p.days.indexOf(d.getDay()) === -1) return false;
     var m = nowMin();
@@ -49,6 +50,7 @@
   }
   function openText(p) {
     var o = isOpenNow(p);
+    if (o === null) return '<span class="badge">영업시간 미확인</span>';
     return o ? '<span class="badge open">지금 식사가능</span>'
       : '<span class="badge closed">지금은 식사시간 아님</span>';
   }
@@ -56,7 +58,7 @@
     if (state.region !== 'all' && p.region !== state.region) return false;
     if (state.price && p.price > state.price) return false;
     if (state.cat && catKey(p) !== state.cat) return false;
-    if (state.openOnly && !isOpenNow(p)) return false;
+    if (state.openOnly && isOpenNow(p) !== true) return false;
     return true;
   }
   function list() {
@@ -279,7 +281,7 @@
       '</div><button class="sh-close" id="shClose" aria-label="닫기">✕</button></div>' +
 
       '<div class="sh-price">' +
-        '<div class="now"><b>' + won(p.price) + '원</b><span>1식 기준 · 4찬+국</span></div>' +
+        '<div class="now"><b>' + won(p.price) + '원</b><span>' + (p.confirmed ? '1식 기준 · 4찬+국' : '대표 메뉴 기준 · 구성 확인 필요') + '</span></div>' +
         menuRows(p) +
       '</div>' +
 
@@ -304,6 +306,8 @@
         (p.confirmed
           ? '<div class="kv"><span class="k">확인</span><span class="v">공식 안내로 확인 (2026-12)</span></div>'
           : '<div class="kv"><span class="k">확인</span><span class="v">공개 정보 기준 · 방문 전 확인 권장</span></div>') +
+        (p.src ? '<div class="kv"><span class="k">출처</span><span class="v">' + p.src + '</span></div>' : '') +
+        (p.src ? '<div class="kv"><span class="k">출처</span><span class="v">' + p.src + '</span></div>' : '') +
       '</div></div>' +
 
       (p.note ? '<div class="sh-note">💡 ' + p.note + '</div>' : '') +
@@ -317,7 +321,7 @@
         (tel ? '<a href="tel:' + tel.replace(/-/g, '') + '">전화 ' + tel + '</a>' : '') +
         '<button id="shMap">지도에서 보기</button>' +
       '</div>' +
-      '<p class="verified">가격·운영시간은 2026년 12월 기준 공개 정보이며, 기관 사정으로 바뀔 수 있습니다.</p>';
+      '<p class="verified">가격·운영시간은 2026년 12월 기준 공개 정보이며, 기관·가게 사정으로 바뀔 수 있습니다. <a href="about.html">데이터 출처와 확인 방법</a></p>';
 
     var body = $('sheetBody');
     body.innerHTML = html;

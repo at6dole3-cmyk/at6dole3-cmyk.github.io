@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>데이터 출처와 확인 방법 — 한끼백반</title>
+<meta name="description" content="한끼백반에 담긴 8,000원 이하 백반·구내식당 정보를 어디서 가져왔고, 어떻게 확인했으며, 무엇이 아직 확인되지 않았는지 정리했습니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://at6dole3-cmyk.github.io/baekban/about.html">
+<meta name="theme-color" content="#2F6B4F">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="app.css?v=20261217">
+<style>
+  .doc{max-width:760px;margin:0 auto;padding:22px 18px 60px;line-height:1.75;color:#26201A;word-break:keep-all}
+  .doc h1{font-size:23px;margin:8px 0 4px}
+  .doc h2{font-size:17px;margin:28px 0 8px;color:#2F6B4F}
+  .doc h3{font-size:15px;margin:18px 0 6px}
+  .doc p,.doc li{font-size:14.5px;color:#3B322A}
+  .doc ul{padding-left:18px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  .doc th,.doc td{border:1px solid #E4DCCB;padding:7px 8px;text-align:left;vertical-align:top}
+  .doc th{background:#F7F3E9}
+  .doc a{color:#2F6B4F}
+  .doc .back{display:inline-block;margin-bottom:6px;font-size:14px;text-decoration:none}
+  .doc .lead{font-size:15px;color:#4A4036}
+  .doc .box{background:#F7F3E9;border:1px solid #E4DCCB;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+</style>
+</head>
+<body>
+<main class="doc">
+  <a class="back" href="./">← 한끼백반 지도로</a>
+  <h1>데이터 출처와 확인 방법</h1>
+  <p class="lead">한끼백반은 8,000원 이하에 든든한 한 끼를 내는 전국 111곳을 모읍니다. 이 페이지는 <b>어디서 가져온 정보인지, 무엇이 확인된 것인지, 무엇이 아직 아닌지</b>를 숨김없이 적어 둔 곳입니다.</p>
+
+  <h2>1. 두 갈래 자료</h2>
+  <table>
+    <tr><th>구분</th><th>무엇</th><th>자료</th></tr>
+    <tr>
+      <td>공공·기관 구내식당 (39곳)</td>
+      <td>도서관·구청·우체국·기차역·병원·공공기관 구내식당, 백화점 직원식당</td>
+      <td>각 기관 홈페이지·공개 안내, 지자체 개방 구내식당 안내</td>
+    </tr>
+    <tr>
+      <td>착한가격 업소 (72곳)</td>
+      <td>행안부·지자체가 지정한 착한가격업소 가운데 한식 백반·정식·찌개류로 6,000~8,000원인 곳</td>
+      <td>행정안전부 「착한가격업소 지정 현황」 (2026-09-30 기준, 공공데이터포털 데이터 3045247)</td>
+    </tr>
+  </table>
+
+  <h2>2. 확인 등급</h2>
+  <ul>
+    <li><b>공식 확인</b> — 기관 공식 안내로 가격·운영시간·외부인 이용 조건을 직접 확인했습니다. 현재 39곳 가운데 7곳입니다.</li>
+    <li><b>공공데이터</b> — 가격·메뉴·주소가 정부 공개 자료로 확인된 곳입니다. 착한가격 업소 72곳이 여기에 해당하며, <b>영업시간·휴무일·반찬 구성은 확인되지 않았습니다</b>. 그래서 이들 항목에는 <b>영업시간 미확인</b> 표시가 붙고, '지금 식사가능' 필터에서 빠집니다.</li>
+    <li><b>공개 정보</b> — 2차 공개 자료(지자체 공고 등)로만 확인한 기관 식당입니다. 상세 화면에 '방문 전 확인 권장'으로 표시됩니다.</li>
+  </ul>
+
+  <h2>3. 좌표는 어떻게 확인했나</h2>
+  <p>착한가격 업소의 좌표는 정부 공개 자료에 포함된 값을 쓰고, <b>역지오코딩(OpenStreetMap Nominatim)으로 좌표가 가리키는 주소를 다시 읽어 원래 주소의 시·도·시군구와 맞는지 72건 전부 대조</b>했습니다. 72건 가운데 71건이 일치했고, 1건(주소에 시·군 표기가 빠진 제주 소재 업소)은 같은 동(건입동) 안에 있어 좌표를 그대로 두고 원본 주소를 유지했습니다.</p>
+
+  <h2>4. 무엇이 아직 확인되지 않았나</h2>
+  <ul>
+    <li><b>영업시간·휴무일</b> — 착한가격 업소는 공개 자료에 없습니다. 방문 전 전화 확인이 필요합니다.</li>
+    <li><b>가격 인상</b> — 가격은 지정 당시의 대표 메뉴 값입니다. 이후 올랐을 수 있습니다.</li>
+    <li><b>폐업 반영 지연</b> — 정부 자료 자체가 분기 단위로 갱신되어, 문을 닫은 가게가 목록에서 빠지기까지 최대 3개월이 걸릴 수 있습니다.</li>
+    <li><b>반찬 구성</b> — '1식 4찬+국'은 기관 구내식당 기준입니다. 동네 식당은 대표 메뉴만 공개되어 있습니다.</li>
+  </ul>
+
+  <div class="box">
+    <b>잘못된 정보를 발견하셨다면</b><br>
+    가게 이름과 무엇이 달라졌는지(가격·영업시간·폐업) 알려 주시면 확인 후 고칩니다.
+    <a href="https://github.com/at6dole3-cmyk/at6dole3-cmyk.github.io/issues/new?labels=baekban&amp;title=%5B%ED%95%9C%EB%81%BC%EB%B0%B1%EB%B0%98%5D%20%EC%A0%95%EB%B3%B4%20%EC%A0%9C%EB%B3%B4" target="_blank" rel="noopener">정보 수정 제보하기</a>
+  </div>
+
+  <h2>5. 갱신 계획</h2>
+  <ul>
+    <li>정부 착한가격업소 자료는 분기마다 갱신되며, 새 자료가 나오면 목록을 다시 대조합니다.</li>
+    <li>가격이 8,000원을 넘거나 목록에서 사라진 곳은 교체합니다.</li>
+    <li>기관 식당의 외부인 개방 중지·시간 변경은 기관 공지가 확인될 때 반영합니다.</li>
+    <li>마지막 갱신: 2026-12-17</li>
+  </ul>
+
+  <h2>6. 면책</h2>
+  <p>한끼백반은 공개된 정보를 모아 보여 주는 무료 안내 서비스입니다. 가격·운영시간·외부인 이용 가능 여부는 기관과 가게 사정으로 예고 없이 바뀔 수 있으니, 방문 전에 전화로 확인하시길 권합니다. 정보를 그대로 믿고 방문해 겪은 결과에 대해 운영자는 책임지지 않습니다.</p>
+  <p><a href="./">← 지도로 돌아가기</a> · <a href="privacy.html">개인정보처리방침</a></p>
+</main>
+</body>
+</html>
