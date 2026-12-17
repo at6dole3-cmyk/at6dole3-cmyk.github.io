@@ -308,6 +308,7 @@
           : '<div class="kv"><span class="k">확인</span><span class="v">공개 정보 기준 · 방문 전 확인 권장</span></div>') +
         (p.src ? '<div class="kv"><span class="k">출처</span><span class="v">' + p.src + '</span></div>' : '') +
         (p.src ? '<div class="kv"><span class="k">출처</span><span class="v">' + p.src + '</span></div>' : '') +
+        (p.src ? '<div class="kv"><span class="k">출처</span><span class="v">' + p.src + '</span></div>' : '') +
       '</div></div>' +
 
       (p.note ? '<div class="sh-note">💡 ' + p.note + '</div>' : '') +

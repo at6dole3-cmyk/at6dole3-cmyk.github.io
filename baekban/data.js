@@ -2017,7 +2017,7 @@ window.BAEKBAN = {
       id: 'gp-10175',
       name: '한아름식당',
       region: 'chungcheong',
-      sub: '세종특별자치시 연동면 · 한식·일반',
+      sub: '세종 연동면 · 한식·일반',
       cat: '동네한식',
       price: 8000,
       menus: [
@@ -2048,7 +2048,7 @@ window.BAEKBAN = {
       id: 'gp-10167',
       name: '대신식당',
       region: 'chungcheong',
-      sub: '세종특별자치시 연서면 · 한식·일반',
+      sub: '세종 연서면 · 한식·일반',
       cat: '동네한식',
       price: 8000,
       menus: [
@@ -2265,7 +2265,7 @@ window.BAEKBAN = {
       id: 'gp-13340',
       name: '내고향식당',
       region: 'jeolla',
-      sub: '전남광주통합 여수시 · 한식·일반',
+      sub: '전남·광주 여수시 · 한식·일반',
       cat: '동네한식',
       price: 7000,
       menus: [
@@ -2296,7 +2296,7 @@ window.BAEKBAN = {
       id: 'gp-15268',
       name: '남산골 식당',
       region: 'jeolla',
-      sub: '전남광주통합 영광군 · 한식·일반',
+      sub: '전남·광주 영광군 · 한식·일반',
       cat: '동네백반',
       price: 8000,
       menus: [
@@ -2327,7 +2327,7 @@ window.BAEKBAN = {
       id: 'gp-13494',
       name: '북동기사식당',
       region: 'jeolla',
-      sub: '전남광주통합 북구 · 한식·일반',
+      sub: '전남·광주 북구 · 한식·일반',
       cat: '동네백반',
       price: 7000,
       menus: [
@@ -2358,7 +2358,7 @@ window.BAEKBAN = {
       id: 'gp-17284',
       name: '옛날두부',
       region: 'jeolla',
-      sub: '전남광주통합 화순군 · 한식·일반',
+      sub: '전남·광주 화순군 · 한식·일반',
       cat: '동네한식',
       price: 7800,
       menus: [
@@ -3249,68 +3249,6 @@ window.BAEKBAN = {
       addr: '부산광역시 영도구 일산봉로 97',
       lat: 35.09045,
       lng: 129.06568,
-      confirmed: false,
-      src: '행안부 착한가격업소 지정 현황 (2026-09-30)',
-      note: '행안부·지자체가 지정한 착한가격업소입니다. 가격은 지정 당시 대표 메뉴 가격이라 인상됐을 수 있으니 방문 전 전화로 확인하세요.'
-    },
-    {
-      id: 'gp-16156',
-      name: '명성식당',
-      region: 'seoul',
-      sub: '서울 동대문구 · 한식·일반',
-      cat: '동네백반',
-      price: 7000,
-      menus: [
-        {
-          n: '백반',
-          p: 7000
-        }
-      ],
-      banchan: '대표 메뉴만 공개 · 반찬 구성은 미확인',
-      rice: '미확인',
-      tags: ['착한가격업소', '한식·일반', '백반·정식'],
-      hours: '확인되지 않음 — 방문 전 전화 확인',
-      hoursUnknown: true,
-      lunch: null,
-      days: [],
-      external: '누구나 이용 (일반 음식점)',
-      closed: '미확인',
-      pay: '미확인',
-      parking: '미확인',
-      addr: '서울특별시 동대문구 무학로 142-2',
-      lat: 37.57699,
-      lng: 127.03083,
-      confirmed: false,
-      src: '행안부 착한가격업소 지정 현황 (2026-09-30)',
-      note: '행안부·지자체가 지정한 착한가격업소입니다. 가격은 지정 당시 대표 메뉴 가격이라 인상됐을 수 있으니 방문 전 전화로 확인하세요.'
-    },
-    {
-      id: 'gp-507',
-      name: '명물식당',
-      region: 'seoul',
-      sub: '서울 동대문구 · 한식·일반',
-      cat: '동네백반',
-      price: 7000,
-      menus: [
-        {
-          n: '백반',
-          p: 7000
-        }
-      ],
-      banchan: '대표 메뉴만 공개 · 반찬 구성은 미확인',
-      rice: '미확인',
-      tags: ['착한가격업소', '한식·일반', '백반·정식'],
-      hours: '확인되지 않음 — 방문 전 전화 확인',
-      hoursUnknown: true,
-      lunch: null,
-      days: [],
-      external: '누구나 이용 (일반 음식점)',
-      closed: '미확인',
-      pay: '미확인',
-      parking: '미확인',
-      addr: '서울특별시 동대문구 답십리로51길 8-4',
-      lat: 37.57325,
-      lng: 127.05874,
       confirmed: false,
       src: '행안부 착한가격업소 지정 현황 (2026-09-30)',
       note: '행안부·지자체가 지정한 착한가격업소입니다. 가격은 지정 당시 대표 메뉴 가격이라 인상됐을 수 있으니 방문 전 전화로 확인하세요.'
